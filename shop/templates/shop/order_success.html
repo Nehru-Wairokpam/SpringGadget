@@ -1,0 +1,10 @@
+{% extends 'shop/base.html' %}
+{% block title %}Order Placed!{% endblock %}
+{% block content %}
+<div class="alert alert-success mt-4">
+	<h1 class="alert-heading">Order Placed!</h1>
+		<p>Thank you, <strong>{{ order.customer_name }}</strong>. Your order for <strong>{{ order.item.name }}</strong> has been placed with Cash on Delivery.</p>
+		<hr>
+		<p class="mb-0">Order Number: <strong>{{ order.order_id }}</strong></p>
+</div>
+{% endblock %}

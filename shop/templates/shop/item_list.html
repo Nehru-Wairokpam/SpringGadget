@@ -1,0 +1,83 @@
+{% extends 'shop/base.html' %}
+{% block title %}Items for Sale{% endblock %}
+
+{% block content %}
+
+<style>
+.hero-banner {
+  background: 
+    linear-gradient(rgba(113 113 113 / 70%), rgba(0,0,0,0.7)), /* Dark overlay */
+    url('https://thumbs.dreamstime.com/b/flat-lay-modern-smart-gadgets-accessories-seamless-flat-lay-various-modern-smart-gadgets-including-smartwatches-360593362.jpg') 
+      no-repeat center center;
+  background-size: cover;
+  color: #fff;
+  padding: 13px 0px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  position: relative;
+  overflow: hidden;
+}
+  .hero-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55); /* dark overlay for text readability */
+    border-radius: 16px;
+  }
+
+  .hero-banner .content {
+    position: relative;
+    z-index: 2;
+    /* max-width: 900px; */
+    padding: 2rem;
+    /* margin: 0 auto; */
+  }
+
+  .hero-banner h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.3;
+  }
+
+  .hero-banner p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+  }
+
+  .hero-banner .btn {
+    margin-top: 20px;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    border-radius: 30px;
+    font-weight: 600;
+  }
+</style>
+<div class="hero-banner" >
+  <div class="content" >
+    <h2>Best original products, no duplicates—choose your best and Cheapest with confidence!</h2>
+    <p>Discover a curated selection of premium items, each handpicked for quality and authenticity. We believe in providing only the best, so you can shop with peace of mind knowing every product is genuine and reliable.</p>
+    <p>Enjoy a seamless shopping experience with clear pricing, fast delivery, and dedicated support. Whether you are looking for something special or everyday essentials, our collection is designed to meet your needs and exceed your expectations —shop smart, shop original!</p>
+  <hr/>
+    <h3 style="text-align: center;">Service available only in Imphal area (10 km radius only)</h3>
+    <!-- <a href="#" class="btn btn-warning text-dark shadow">Explore Now</a> -->
+  </div>
+</div>
+<h3 class="mb-4 mt-4 ">Featured Items</h3>
+<div class="row">
+  {% for item in items %}
+    <div class="col-12 col-md-3 mb-4">
+      <div class="card h-100">
+        {% if item.image1 %}
+          <img src="{{ item.image1.url }}" class="card-img-top" alt="{{ item.name }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ item.name }}</h5>
+          <p class="card-text">₹{{ item.price }}</p>
+          <a href="{% url 'item_detail' item.id %}" class="btn btn-primary">Buy Now</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

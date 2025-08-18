@@ -1,0 +1,57 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ item.name }}{% endblock %}
+{% block content %}
+<div class="row">
+	<div class="col-md-6">
+		{% if item.image1 %}
+			<img src="{{ item.image1.url }}" class="img-fluid mb-3" alt="{{ item.name }}">
+		{% endif %}
+		{% if item.image2 %}
+			<img src="{{ item.image2.url }}" class="img-fluid mb-3" alt="{{ item.name }}">
+		{% endif %}
+	</div>
+	<div class="col-md-6">
+		<h1>{{ item.name }}</h1>
+		<p>{{ item.description }}</p>
+	<p class="h4">Price: ₹ <span id="unit-price">{{ item.price }}/-</span></p>
+	<!-- <p class="h5">Available Quantity: <span id="qty-value">{{ item.quantity }}</span></p> -->
+	<p class="h5">Total Price: ₹ <span id="total-price">{{ item.price }}</span>/-</p>
+			<form id="buy-now-form" action="{% url 'buy_now' item.id %}" method="get" class="d-flex align-items-center mt-3">
+				<label for="qty" class="me-2 mb-0">Order Qty:</label>
+				<button type="button" class="btn btn-outline-secondary btn-sm me-1" onclick="changeQty(-1)" {% if item.quantity == 0 %}disabled{% endif %}>-</button>
+				<input type="number" id="qty" name="quantity" value="1" min="1" max="{{ item.quantity }}" class="form-control form-control-sm me-1" style="width: 70px;" {% if item.quantity == 0 %}disabled{% endif %} oninput="updateTotalPrice()">
+				<button type="button" class="btn btn-outline-secondary btn-sm me-2" onclick="changeQty(1)" {% if item.quantity == 0 %}disabled{% endif %}>+</button>
+				<button type="submit" class="btn btn-success" {% if item.quantity == 0 %}disabled{% endif %}>Buy Now (COD Only)</button>
+			</form>
+			<script>
+				function changeQty(delta) {
+					var qtyInput = document.getElementById('qty');
+					var maxQty = parseInt(qtyInput.max);
+					var minQty = parseInt(qtyInput.min);
+					var val = parseInt(qtyInput.value);
+					if (isNaN(val) || val < minQty) val = minQty;
+					if (val > maxQty) val = maxQty;
+					val += delta;
+					if (val < minQty) val = minQty;
+					if (val > maxQty) val = maxQty;
+					qtyInput.value = val;
+					updateTotalPrice();
+				}
+
+				function updateTotalPrice() {
+					var qtyInput = document.getElementById('qty');
+					var unitPrice = parseFloat(document.getElementById('unit-price').textContent);
+					var qty = parseInt(qtyInput.value);
+					if (isNaN(qty) || qty < 1) qty = 1;
+					var total = (unitPrice * qty).toFixed(2);
+					document.getElementById('total-price').textContent = total;
+				}
+
+				// Initialize total price on page load
+				document.addEventListener('DOMContentLoaded', function() {
+					updateTotalPrice();
+				});
+			</script>
+	</div>
+</div>
+{% endblock %}

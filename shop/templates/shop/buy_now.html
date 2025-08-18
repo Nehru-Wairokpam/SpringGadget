@@ -1,0 +1,65 @@
+{% extends 'shop/base.html' %}
+{% block title %}Buy Now: {{ item.name }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="card-title mb-3">{{ item.name }}</h2>
+  <!-- <p class="card-text">Price: $<span id="unit-price">{{ item.price }}</span></p> -->
+   <hr/>
+  <span id="unit-price" style="display:none;">{{ item.price }}</span>
+  <p class="h5 mb-1">Subtotal: ₹<span id="subtotal">{{ item.price|floatformat:2 }}</span> <span class="text-muted">(<span id="unit-price-2">{{ item.price }}</span> x <span id="qty-show">{{ quantity|default:1 }}</span>)</span></p>
+  <p class="h5 mb-1">Delivery Charge: ₹<span id="delivery-charge">50.00</span></p>
+  <p class="h5">Total Price: ₹<span id="total-price">{{ item.price|floatformat:2 }}</span></p>
+   <hr/>
+
+        {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" required value="{{ name|default:'' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input type="text" name="phone" class="form-control" required pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" title="Enter a valid 10-digit phone number starting with 9, 8, 7, or 6" value="{{ phone|default:'' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Address</label>
+            <textarea name="address" class="form-control" required>{{ address|default:'' }}</textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Quantity</label>
+            <input type="number" id="qty" name="quantity" class="form-control" min="1" value="{{ quantity|default:1 }}" required oninput="updateTotalPrice()">
+          </div>
+          <script>
+            function updateTotalPrice() {
+              var qtyInput = document.getElementById('qty');
+              var unitPrice = parseFloat(document.getElementById('unit-price').textContent);
+              var deliveryCharge = 50;
+              var qty = parseInt(qtyInput.value);
+              if (isNaN(qty) || qty < 1) qty = 1;
+              var subtotal = (unitPrice * qty).toFixed(2);
+              var total = (unitPrice * qty + deliveryCharge).toFixed(2);
+              document.getElementById('subtotal').textContent = subtotal;
+              document.getElementById('qty-show').textContent = qty;
+              document.getElementById('unit-price-2').textContent = unitPrice.toFixed(2);
+              document.getElementById('total-price').textContent = total;
+            }
+            document.addEventListener('DOMContentLoaded', function() {
+              updateTotalPrice();
+            });
+          </script>
+  <p class="h5 text-success">Note: Minimum Order-amount is ₹600.</span></p>
+
+          <button type="submit" class="btn btn-success">Place Order (COD Only)</button>
+          
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
