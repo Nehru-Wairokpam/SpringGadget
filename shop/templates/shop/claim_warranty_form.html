@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Claim Warranty - SpringGadgets</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .form-container { max-width: 500px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; }
+        h2 { text-align: center; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input, textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+        button { padding: 10px 20px; background: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Claim Warranty</h2>
+        <form method="post" onsubmit="return validateTermsAccepted()">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div style="margin: 20px 0; padding: 15px; background: #222; color: #fff; border-radius: 8px;">
+                <h3>Warranty Claim – Terms &amp; Conditions</h3>
+                <p><strong>Coverage:</strong> Chargers &amp; Electronic Gadgets – <strong>3 months</strong> from purchase.</p>
+                <ol>
+                    <li><strong>Covers:</strong> Only manufacturing defects or functional failures.</li>
+                    <li><strong>Excludes:</strong>
+                        <ul>
+                            <li>Physical damage or signs of misuse.</li>
+                            <li>Water, fire, surge, or accidental damage.</li>
+                            <li>Tampered serial numbers or unauthorized repairs.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Process:</strong> Submit claim with purchase proof, issue details, and (if asked) photos.</li>
+                    <li><strong>Decisions:</strong> Repair, replacement, or credit at company’s discretion.</li>
+                    <li><strong>Warning:</strong>
+                        <ul>
+                            <li>Don’t send products without approval.</li>
+                            <li>Warranty is non-transferable.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Suggestions:</strong> You may include feedback or improvement ideas.</li>
+                </ol>
+            </div>
+            <div class="form-group">
+                <input type="checkbox" id="accept_terms" name="accept_terms" required>
+                <label for="accept_terms">I have read and accept the Warranty Claim Terms &amp; Conditions.</label>
+            </div>
+            <button type="submit">Submit Claim</button>
+        </form>
+        <script>
+            function validateTermsAccepted() {
+                var checkbox = document.getElementById('accept_terms');
+                if (!checkbox.checked) {
+                    alert('You must accept the Warranty Claim Terms & Conditions to submit.');
+                    return false;
+                }
+                return true;
+            }
+        </script>
+    </div>
+</body>
+</html>

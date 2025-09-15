@@ -1,6 +1,30 @@
+# Simple order_success view
+from django.shortcuts import render
+
+def order_success(request):
+	return render(request, 'shop/order_success.html')
 
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Item, Order
+from .forms import WarrantyClaimForm
+# Warranty claim view
+def claim_warranty(request):
+	from .models import WarrantyClaim
+	if request.method == 'POST':
+		form = WarrantyClaimForm(request.POST)
+		if form.is_valid():
+			WarrantyClaim.objects.create(
+				order_id=form.cleaned_data['order_id'],
+				customer_name=form.cleaned_data['customer_name'],
+				phone_number=form.cleaned_data['phone_number'],
+				email=form.cleaned_data['email'],
+				issue_description=form.cleaned_data['issue_description'],
+				purchase_date=form.cleaned_data['purchase_date']
+			)
+			return render(request, 'shop/claim_warranty_success.html', {'form': form})
+	else:
+		form = WarrantyClaimForm()
+	return render(request, 'shop/claim_warranty_form.html', {'form': form})
 from django.views.decorators.csrf import csrf_exempt
 
 def item_list(request):

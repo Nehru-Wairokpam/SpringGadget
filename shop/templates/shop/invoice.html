@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Order Invoice - {{ order.order_id }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .details, .items { margin-bottom: 20px; }
+        .items th, .items td { padding: 8px 12px; border-bottom: 1px solid #ddd; }
+        .total { font-weight: bold; }
+        .download-btn { margin-bottom: 20px; }
+    </style>
+    <!-- jsPDF CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- html2canvas CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <button class="download-btn" onclick="downloadPDF()">Download as PDF</button>
+    <div id="invoice-content">
+        <div class="header">
+            <h1>SpringGadgets</h1>
+            <h2>Order Invoice</h2>
+            <h4>Order ID: {{ order.order_id }}</h4>
+        </div>
+        <div class="details">
+            <p><strong>Customer Name:</strong> {{ order.customer_name }}</p>
+            <p><strong>Phone Number:</strong> {{ order.phone_number }}</p>
+            <p><strong>Address:</strong> {{ order.address }}</p>
+            <p><strong>Order Date:</strong> {{ order.created_at|date:'Y-m-d H:i' }}</p>
+        </div>
+        <table class="items" width="100%">
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+            </tr>
+            <tr>
+                <td>{{ order.item.name }}</td>
+                <td>{{ order.quantity }}</td>
+                <td>{{ order.item.price }}</td>
+                <td>{{ order.total_amount  }} </td>
+            </tr>
+        </table>
+    <p class="total">Grand Total: ₹{{ order.total_amount }}</p>
+    <p><strong>Payment Method:</strong> {% if order.is_cod %}Cash on Delivery{% else %}Prepaid{% endif %}</p>
+    <p><strong>Warranty Claim:</strong> <a href="https://marjinggspoint.in/claim_warranty" target="_blank">https://marjinggspoint.in/claim_warranty</a></p>
+    <p><strong>Official Url:</strong> <a href="https://marjinggspoint.in/" target="_blank">https://marjinggspoint.in/</a></p>
+    </div>
+    <script>
+        function downloadPDF() {
+            const invoice = document.getElementById('invoice-content');
+            html2canvas(invoice).then(function(canvas) {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new window.jspdf.jsPDF({orientation: 'portrait', unit: 'pt', format: 'a4'});
+                const pageWidth = pdf.internal.pageSize.getWidth();
+                const pageHeight = pdf.internal.pageSize.getHeight();
+                // Calculate image dimensions to fit A4
+                const imgWidth = pageWidth - 40;
+                const imgHeight = canvas.height * imgWidth / canvas.width;
+                pdf.addImage(imgData, 'PNG', 20, 20, imgWidth, imgHeight);
+                pdf.save('invoice_{{ order.order_id }}.pdf');
+            }).catch(function(e) {
+                alert('PDF generation failed. Try a different browser or check for errors.');
+                console.error(e);
+            });
+        }
+    </script>
+    </script>
+</body>
+</html>

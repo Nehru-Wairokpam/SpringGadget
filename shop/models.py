@@ -1,3 +1,5 @@
+# Model to store warranty claims
+
 
 from django.db import models
 
@@ -35,3 +37,14 @@ class Order(models.Model):
 
 	def __str__(self):
 		return f"Order {self.order_id} - {self.item.name} (x{self.quantity})"
+class WarrantyClaim(models.Model):
+	order_id = models.CharField(max_length=20)
+	customer_name = models.CharField(max_length=100)
+	phone_number = models.CharField(max_length=20)
+	email = models.EmailField(blank=True)
+	issue_description = models.TextField()
+	purchase_date = models.DateField()
+	submitted_at = models.DateTimeField(auto_now_add=True)
+
+	def __str__(self):
+		return f"WarrantyClaim for {self.order_id} by {self.customer_name}"
