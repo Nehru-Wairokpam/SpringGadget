@@ -4,6 +4,11 @@
 {% block content %}
 
 <style>
+@media (max-width: 599px) {
+  .para{
+    display: none;
+  }
+}
 .hero-banner {
   background: 
     linear-gradient(rgba(113 113 113 / 70%), rgba(0,0,0,0.7)), /* Dark overlay */
@@ -56,8 +61,8 @@
 <div class="hero-banner" >
   <div class="content" >
     <h2>Best original products, no duplicates—choose your best and Cheapest with confidence!</h2>
-    <p>Discover a curated selection of premium items, each handpicked for quality and authenticity. We believe in providing only the best, so you can shop with peace of mind knowing every product is genuine and reliable.</p>
-    <p>Enjoy a seamless shopping experience with clear pricing, fast delivery, and dedicated support. Whether you are looking for something special or everyday essentials, our collection is designed to meet your needs and exceed your expectations —shop smart, shop original!</p>
+    <p class="para" >Discover a curated selection of premium items, each handpicked for quality and authenticity. We believe in providing only the best, so you can shop with peace of mind knowing every product is genuine and reliable.</p>
+    <p class="para">Enjoy a seamless shopping experience with clear pricing, fast delivery, and dedicated support. Whether you are looking for something special or everyday essentials, our collection is designed to meet your needs and exceed your expectations —shop smart, shop original!</p>
   <hr/>
     <h3 style="text-align: center;">Service available only in Imphal area (10 km radius only)</h3>
     <!-- <a href="#" class="btn btn-warning text-dark shadow">Explore Now</a> -->
@@ -67,7 +72,8 @@
 <div class="row">
   {% for item in items %}
     <div class="col-12 col-md-3 mb-4">
-      <div class="card h-100">
+       <a href="{% url 'item_detail' item.id %}" style="  text-decoration: none; color:black ">
+	    <div class="card h-100">
         {% if item.image1 %}
           <img src="{{ item.image1.url }}" class="card-img-top" alt="{{ item.name }}">
         {% endif %}
@@ -77,6 +83,7 @@
           <a href="{% url 'item_detail' item.id %}" class="btn btn-primary">Buy Now</a>
         </div>
       </div>
+      </a>
     </div>
   {% endfor %}
 </div>
